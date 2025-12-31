@@ -59,7 +59,7 @@ class ChallengeComponent extends React.Component {
                         this.refreshChallenge(); // NEW!
                     });
                 } else {
-                    this.updateMessage("Error: server error or not available");
+                    this.updateMessage("Error: server or ZERO error or not available");
                 }
             }).catch(error => {
                 this.updateMessage("Error: " + error.message);

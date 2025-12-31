@@ -1,6 +1,9 @@
 package microservices.book.multiplication.challenge;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.ToString;
 
 /**
  * This class represents a Challenge to solve a Multiplication (a * b).
@@ -10,6 +13,6 @@ import lombok.*;
 @EqualsAndHashCode
 @AllArgsConstructor
 public class Challenge {
-    private int factorA;
-    private int factorB;
+    private final int factorA;
+    private final int factorB;
 }

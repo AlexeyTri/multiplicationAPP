@@ -33,6 +33,7 @@ public class ChallengeServiceTest {
                 userRepository,
                 attemptRepository
         );
+
     }
 
     @Test
@@ -107,4 +108,5 @@ public class ChallengeServiceTest {
         // then
         then(latestAttemptsResult).isEqualTo(lastAttempts);
     }
+
 }
