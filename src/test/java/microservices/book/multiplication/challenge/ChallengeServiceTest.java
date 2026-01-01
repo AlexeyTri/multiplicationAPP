@@ -1,46 +1,47 @@
 package microservices.book.multiplication.challenge;
 
+import java.util.List;
+import java.util.Optional;
+
+import microservices.book.multiplication.serviceclients.GamificationServiceClient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import microservices.book.multiplication.user.User;
 import microservices.book.multiplication.user.UserRepository;
 
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.mockito.AdditionalAnswers.returnsFirstArg;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
+import static org.mockito.AdditionalAnswers.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.BDDMockito.*;
 
-import java.util.List;
-import java.util.Optional;
-
+@ExtendWith(MockitoExtension.class)
 public class ChallengeServiceTest {
 
     private ChallengeService challengeService;
 
     @Mock
     private UserRepository userRepository;
-
     @Mock
     private ChallengeAttemptRepository attemptRepository;
+    @Mock
+    private GamificationServiceClient gameClient;
+
 
     @BeforeEach
     public void setUp() {
-        challengeService = new ChallengeServiceImpl(
-                userRepository,
-                attemptRepository
-        );
-
+        challengeService = new ChallengeServiceImpl(userRepository,
+                attemptRepository, gameClient);
     }
 
     @Test
     public void checkCorrectAttemptTest() {
         // given
-        given(attemptRepository.save(any())).will(returnsFirstArg());
-
+        given(attemptRepository.save(any()))
+                .will(returnsFirstArg());
         ChallengeAttemptDTO attemptDTO =
                 new ChallengeAttemptDTO(50, 60, "john_doe", 3000);
 
@@ -50,7 +51,6 @@ public class ChallengeServiceTest {
 
         // then
         then(resultAttempt.isCorrect()).isTrue();
-
         verify(userRepository).save(new User("john_doe"));
         verify(attemptRepository).save(resultAttempt);
     }
@@ -58,6 +58,8 @@ public class ChallengeServiceTest {
     @Test
     public void checkWrongAttemptTest() {
         // given
+        given(attemptRepository.save(any()))
+                .will(returnsFirstArg());
         ChallengeAttemptDTO attemptDTO =
                 new ChallengeAttemptDTO(50, 60, "john_doe", 5000);
 
@@ -74,6 +76,8 @@ public class ChallengeServiceTest {
     @Test
     public void checkExistingUserTest() {
         // given
+        given(attemptRepository.save(any()))
+                .will(returnsFirstArg());
         User existingUser = new User(1L, "john_doe");
         given(userRepository.findByAlias("john_doe"))
                 .willReturn(Optional.of(existingUser));
@@ -108,5 +112,4 @@ public class ChallengeServiceTest {
         // then
         then(latestAttemptsResult).isEqualTo(lastAttempts);
     }
-
 }

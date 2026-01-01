@@ -11,4 +11,5 @@ public class JsonConfiguration {
     public Module hibernateModule() {
         return new Hibernate5JakartaModule();
     }
+
 }
