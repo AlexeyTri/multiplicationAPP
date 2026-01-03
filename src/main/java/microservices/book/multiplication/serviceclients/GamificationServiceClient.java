@@ -1,12 +1,14 @@
 package microservices.book.multiplication.serviceclients;
+
+import lombok.extern.slf4j.Slf4j;
+import microservices.book.multiplication.challenge.ChallengeAttempt;
+import microservices.book.multiplication.challenge.ChallengeSolvedDTO;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-import lombok.extern.slf4j.Slf4j;
-import microservices.book.multiplication.challenge.ChallengeAttempt;
-import microservices.book.multiplication.challenge.ChallengeSolvedDTO;
+
 @Slf4j
 @Service
 public class GamificationServiceClient {
@@ -34,3 +36,4 @@ public class GamificationServiceClient {
         }
     }
 }
+

@@ -18,5 +18,5 @@ public interface ChallengeService {
      * @return a list of the last 10 {@link ChallengeAttempt}
      * objects created by the user.
      */
-    List<ChallengeAttempt> getStatsForUser(String userAlias);
+    List<ChallengeAttempt> getStatsForUser(final String userAlias);
 }

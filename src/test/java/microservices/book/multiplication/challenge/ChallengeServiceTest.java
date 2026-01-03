@@ -1,21 +1,20 @@
 package microservices.book.multiplication.challenge;
 
-import java.util.List;
-import java.util.Optional;
-
 import microservices.book.multiplication.serviceclients.GamificationServiceClient;
+import microservices.book.multiplication.user.User;
+import microservices.book.multiplication.user.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import microservices.book.multiplication.user.User;
-import microservices.book.multiplication.user.UserRepository;
+import java.util.List;
+import java.util.Optional;
 
 import static org.assertj.core.api.BDDAssertions.then;
-import static org.mockito.AdditionalAnswers.*;
-import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.AdditionalAnswers.returnsFirstArg;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.*;
 
 @ExtendWith(MockitoExtension.class)
